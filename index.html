@@ -182,7 +182,7 @@ a{color:inherit}
 .links a:active{filter:brightness(.94)}
 
 /* ---------- tools (launchpad-style app tiles) ---------- */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 10px;margin:22px 0 4px;padding:0;list-style:none}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 10px;margin:22px 0 4px;padding:0;list-style:none}
 .tool a,.tool div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500;text-align:center;text-decoration:none}
 .tool .app{
   position:relative;width:64px;height:64px;display:grid;place-items:center;overflow:hidden;border-radius:22.5%;
@@ -191,6 +191,9 @@ a{color:inherit}
 }
 .tool .app::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,0) 52%);pointer-events:none}
 .tool .app img{width:70%;height:70%;object-fit:contain}
+.tool .app.has-img{background:none!important;box-shadow:none;overflow:visible;border-radius:0}
+.tool .app.has-img::after{display:none}
+.tool .app.has-img img{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}
 .tool a:hover .app{filter:brightness(1.07)}
 .tool a:active .app{filter:brightness(.88)}
 
@@ -341,7 +344,7 @@ a{color:inherit}
   </section>
 
   <!-- SKILLS (icons come from the TOOLS list in the script) -->
-  <section class="win" id="skills" data-title="software and tools" data-icon="sliders" data-img="software" data-x="300" data-y="70" data-w="580" hidden>
+  <section class="win" id="skills" data-title="software and tools" data-icon="sliders" data-img="software" data-x="300" data-y="70" data-w="660" hidden>
     <div class="body">
       <h1>Software and tools</h1>
       <ul class="tools" id="toolList"></ul>
@@ -430,18 +433,19 @@ const PROJECTS = [
    save it in your repo (for example img/tools/unity.svg) and add  src: "img/tools/unity.svg"
    "url" makes the tile a link to the tool's website (opens in a new tab). */
 const TOOLS = [
-  { name: "Unity",          mark: "U",    bg: "#222c37", fg: "#ffffff", url: "https://unity.com" },
-  { name: "Godot",          mark: "G",    bg: "#478cbf", fg: "#ffffff", url: "https://godotengine.org" },
-  { name: "C#",             mark: "C#",   bg: "#68217a", fg: "#ffffff", url: "https://learn.microsoft.com/dotnet/csharp/" },
-  { name: "HTML",           mark: "5",    bg: "#e34f26", fg: "#ffffff", url: "https://developer.mozilla.org/docs/Web/HTML" },
-  { name: "JavaScript",     mark: "JS",   bg: "#f7df1e", fg: "#1d1b3b", url: "https://developer.mozilla.org/docs/Web/JavaScript" },
-  { name: "Maya",           mark: "Ma",   bg: "#37a5cc", fg: "#ffffff", url: "https://www.autodesk.com/products/maya/overview" },
-  { name: "Photoshop",      mark: "Ps",   bg: "#001e36", fg: "#31a8ff", url: "https://www.adobe.com/products/photoshop.html" },
-  { name: "Canva",          mark: "C",    bg: "linear-gradient(135deg,#00c4cc,#7d2ae8)", fg: "#ffffff", url: "https://www.canva.com" },
-  { name: "Power Platform", mark: "P",    bg: "linear-gradient(135deg,#742774,#c13584)", fg: "#ffffff", url: "https://www.microsoft.com/power-platform" },
-  { name: "PowerPoint",     mark: "P",    bg: "#c43e1c", fg: "#ffffff", url: "https://www.microsoft.com/microsoft-365/powerpoint" },
-  { name: "Jira",           mark: "J",    bg: "#0052cc", fg: "#ffffff", url: "https://www.atlassian.com/software/jira" },
-  { name: "Miro",           mark: "m",    bg: "#ffd02f", fg: "#1d1b3b", url: "https://miro.com" }
+  { name: "Unity", src: "img/tools/unity.png",          mark: "U",    bg: "#222c37", fg: "#ffffff", url: "https://unity.com" },
+  { name: "Godot", src: "img/tools/godot.png",          mark: "G",    bg: "#478cbf", fg: "#ffffff", url: "https://godotengine.org" },
+  { name: "C#", src: "img/tools/csharp.png",             mark: "C#",   bg: "#68217a", fg: "#ffffff", url: "https://learn.microsoft.com/dotnet/csharp/" },
+  { name: "HTML", src: "img/tools/html.png",           mark: "5",    bg: "#e34f26", fg: "#ffffff", url: "https://developer.mozilla.org/docs/Web/HTML" },
+  { name: "TypeScript",     src: "img/tools/typescript.png",     mark: "TS",   bg: "#3178c6", fg: "#ffffff", url: "https://www.typescriptlang.org" },
+  { name: "Maya", src: "img/tools/maya.png",           mark: "Ma",   bg: "#37a5cc", fg: "#ffffff", url: "https://www.autodesk.com/products/maya/overview" },
+  { name: "Photoshop", src: "img/tools/photoshop.png",      mark: "Ps",   bg: "#001e36", fg: "#31a8ff", url: "https://www.adobe.com/products/photoshop.html" },
+  { name: "Canva", src: "img/tools/canva.png",          mark: "C",    bg: "linear-gradient(135deg,#00c4cc,#7d2ae8)", fg: "#ffffff", url: "https://www.canva.com" },
+  { name: "Power Platform", src: "img/tools/power-platform.png", mark: "P",    bg: "linear-gradient(135deg,#742774,#c13584)", fg: "#ffffff", url: "https://www.microsoft.com/power-platform" },
+  { name: "Microsoft 365",  src: "img/tools/microsoft-365.png",  mark: "M",    bg: "#0078d4", fg: "#ffffff", url: "https://www.microsoft.com/microsoft-365" },
+  { name: "Git",            src: "img/tools/git.png",            mark: "Git",  bg: "#f05032", fg: "#ffffff", url: "https://git-scm.com" },
+  { name: "Jira", src: "img/tools/jira.png",           mark: "J",    bg: "#0052cc", fg: "#ffffff", url: "https://www.atlassian.com/software/jira" },
+  { name: "Miro", src: "img/tools/miro.png",           mark: "m",    bg: "#ffd02f", fg: "#1d1b3b", url: "https://miro.com" }
 ];
 
 /* ---------- window manager ---------- */
@@ -476,8 +480,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let z = 10;
 
 $('#toolList').innerHTML = TOOLS.map(t => {
+  // real icon if the file exists; otherwise the colored letter tile stays as a fallback
   const tile = t.src
-    ? `<span class="app" style="background:#fff"><img src="${t.src}" alt=""></span>`
+    ? `<span class="app has-img" data-mark="${t.mark}" style="background:${t.bg};color:${t.fg}" aria-hidden="true"><img src="${t.src}" alt="" onerror="var p=this.parentNode;p.classList.remove('has-img');p.textContent=p.dataset.mark"></span>`
     : `<span class="app" style="background:${t.bg};color:${t.fg}" aria-hidden="true">${t.mark}</span>`;
   const inner = `${tile}${t.name}`;
   return t.url
